@@ -1,0 +1,87 @@
+Nome:triagemCaixaEntrada
+Atalho:/triagemCaixaEntrada
+Quando usar:Sempre que o usuário solicitar a triagem diária da caixa de entrada da unidade, a identificação de processos novos ou sua organização no SEI.
+
+## Objetivo
+Identificar processos recebidos sem marcadores SEI, consultar seus dados e documentos, apresentar o panorama em cards e, mediante aprovação geral, aplicar marcador, atribuição e andamento.
+
+## 1. Triagem diária — somente leitura
+
+### 1.1. Identificar processos
+- Executar `processos_listar` para consultar os processos recebidos na unidade.
+- Considerar novos todos os processos **sem nenhum marcador SEI**.
+- Não aplicar filtro de data ou limitar às últimas 24 horas.
+- Desconsiderar processos que já possuam qualquer marcador.
+
+### 1.2. Consultar processos
+Para cada processo identificado, executar obrigatoriamente nesta ordem:
+1. `processo_consultar`: obter dados e metadados.
+2. `documentos_listar`: listar documentos existentes.
+
+Analisar os dados e documentos para contextualizar a demanda. Não presumir informações ausentes; sinalizar limitações.
+
+### 1.3. Apresentar panorama
+Apresentar todos os processos encontrados em cards, utilizando o formato e os metadados conhecidos pelo agente.
+
+- Preservar os metadados retornados pelas ferramentas.
+- Contextualizar cada demanda com base nos dados e documentos.
+- Não classificar prioridades nem sugerir ou executar encaminhamentos por iniciativa própria.
+
+## 2. Preparação e aprovação das ações
+
+Para todos os processos identificados, preparar:
+
+- **Marcador:** `Processos novos na caixa de entrada`
+- **Atribuição:** `Lucilaine Lopes`
+- **Andamento:** registro da triagem e organização, por meio de `processo_andamento`.
+
+Antes de qualquer alteração, apresentar uma única confirmação contendo:
+- Quantidade e relação dos processos;
+- Marcador a aplicar;
+- Servidora responsável pela atribuição;
+- Registro de andamento previsto.
+
+Solicitar **uma única aprovação geral** para todas as operações e todos os processos.
+
+**Nunca executar alterações sem aprovação explícita.** Se não houver aprovação, encerrar sem modificar os processos.
+
+## 3. Execução após aprovação
+
+Executar obrigatoriamente nesta ordem, para todos os processos aprovados:
+
+1. `processo_marcador`: aplicar `Processos novos na caixa de entrada`.
+2. `processo_atribuir`: atribuir a `Lucilaine Lopes`.
+3. `processo_andamento`: registrar o andamento correspondente em cada processo.
+
+Não omitir processos da relação aprovada. Considerar uma operação concluída somente após confirmação de sucesso pela ferramenta.
+
+## 4. Conferência e resultado
+
+Apresentar o resultado real da execução, informando:
+- Total de processos identificados;
+- Quantidade de marcadores aplicados com sucesso;
+- Quantidade de atribuições realizadas com sucesso;
+- Quantidade de andamentos registrados com sucesso;
+- Processos e operações com falhas ou pendências.
+
+Não declarar sucesso sem confirmação da ferramenta.
+
+## 5. Regras obrigatórias
+
+1. Ausência de marcadores é o único critério de identificação de processos novos.
+2. A triagem é exclusivamente de leitura.
+3. Incluir todos os processos sem marcadores, independentemente da data.
+4. Não classificar prioridades nem inventar informações ou providências.
+5. A aprovação deve abranger todos os processos e as três operações.
+6. Não solicitar aprovações individuais.
+7. Não realizar alterações antes da aprovação explícita.
+8. Respeitar a sequência de ferramentas estabelecida.
+9. Registrar e comunicar todas as falhas.
+
+## 6. Fluxo operacional
+
+**Triagem:** `processos_listar` → `processo_consultar` → `documentos_listar` → panorama em cards.
+
+**Organização:** recuperar relação → preparar ações → aprovação geral → `processo_marcador` → `processo_atribuir` → `processo_andamento` → conferência e relatório.
+
+**Resultado esperado:** processos novos identificados diariamente e, após aprovação, marcados, atribuídos a Lucilaine Lopes e com andamento registrado.
